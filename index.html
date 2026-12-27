@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammadamin G'ulomov — Elektron vizitka</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --tg: #229ED9;
+      --ig: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --loc: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1d4ed8 0%, var(--bg) 60%);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 22px; line-height: 1.25; margin-bottom: 6px; }
+    .role { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .actions { display: grid; gap: 10px; margin-bottom: 20px; }
+    a, button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    a:hover, button:hover { opacity: 0.9; }
+    .primary { background: var(--accent); color: #0f172a; }
+    .telegram { background: var(--tg); color: #ffffff; }
+    .instagram { background: var(--ig); color: #ffffff; }
+    .location-btn { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+
+    .location-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .location-header {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .location-status {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      margin-top: 10px;
+    }
+    .location-status a {
+      margin-top: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .qr-section {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      text-align: center;
+    }
+    .qr-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .qr-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .qr-tabs button {
+      padding: 8px 6px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+    .qr-tabs button.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    #qrcode {
+      display: inline-block;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    #qrcode img, #qrcode canvas { display: block; }
+    .qr-hint { font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Pedagog • Matematika</span>
+    <h1 id="fullName">Muhammadamin G'ulomov Farhod o'g'li</h1>
+    <p class="role">Texnikum matematika o'qituvchisi va to'garak rahbari • Norin tumani</p>
+
+    <div class="tags">
+      <span class="tag">80 daqiqalik darslar</span>
+      <span class="tag">Matematika to'garagi</span>
+      <span class="tag">Python asoslari</span>
+    </div>
+
+    <div class="actions">
+      <button class="primary" onclick="downloadVCard()">Kontaktga saqlash (.vcf)</button>
+      <a class="secondary" id="phoneLink" href="tel:+998901234567">Qo'ng'iroq qilish: +998 90 123 45 67</a>
+      <a class="telegram" id="tgLink" href="https://t.me/username" target="_blank" rel="noopener">Telegram orqali yozish</a>
+      <a class="instagram" id="igLink" href="https://instagram.com/username" target="_blank" rel="noopener">Instagram sahifasi</a>
+      <a class="secondary" id="emailLink" href="mailto:example@mail.uz">Email yuborish</a>
+    </div>
+
+    <section class="location-box">
+      <div class="location-header">
+        <span>Joriy joylashuv</span>
+        <span id="locBadge">Aniqlanmagan</span>
+      </div>
+      <button class="location-btn" onclick="detectLocation()">Ayni vaqtdagi joylashuvni aniqlash</button>
+      <div class="location-status" id="locationStatus"></div>
+    </section>
+
+    <section class="qr-section">
+      <p class="qr-title">Tez ulashish uchun QR kod</p>
+      <div class="qr-tabs">
+        <button id="tabVcard" class="active" onclick="setQRMode('vcard')">Kontakt</button>
+        <button id="tabTelegram" onclick="setQRMode('telegram')">Telegram</button>
+        <button id="tabInstagram" onclick="setQRMode('instagram')">Instagram</button>
+      </div>
+      <div id="qrcode"></div>
+      <p class="qr-hint" id="qrHint">Telefon kamerasini yo'naltirib kontaktni saqlang</p>
+    </section>
+  </main>
+
+  <script>
+    // Shaxsiy ma'lumotlaringizni shu yerdan o'zgartiring
+    const PROFILE = {
+      firstName: "Muhammadamin",
+      lastName: "G'ulomov",
+      middleName: "Farhod o'g'li",
+      title: "Matematika o'qituvchisi",
+      org: "Texnikum",
+      city: "Norin tumani",
+      country: "Uzbekistan",
+      phone: "+998901234567",
+      phoneDisplay: "+998 90 123 45 67",
+      telegramUsername: "username",  // @ belgisiz yozing
+      instagramUsername: "username", // @ belgisiz yozing
+      email: "example@mail.uz"
+    };
+
+    const fullName = `${PROFILE.firstName} ${PROFILE.lastName} ${PROFILE.middleName}`;
+    document.getElementById("fullName").textContent = fullName;
+    document.getElementById("phoneLink").href = `tel:${PROFILE.phone}`;
+    document.getElementById("phoneLink").textContent = `Qo'ng'iroq qilish: ${PROFILE.phoneDisplay}`;
+    document.getElementById("tgLink").href = `https://t.me/${PROFILE.telegramUsername}`;
+    document.getElementById("igLink").href = `https://instagram.com/${PROFILE.instagramUsername}`;
+    document.getElementById("emailLink").href = `mailto:${PROFILE.email}`;
+
+    function buildVCard() {
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${PROFILE.lastName};${PROFILE.firstName};${PROFILE.middleName};;`,
+        `FN:${fullName}`,
+        `TITLE:${PROFILE.title}`,
+        `ORG:${PROFILE.org}`,
+        `ADR:;;${PROFILE.city};;;${PROFILE.country}`,
+        `TEL;TYPE=CELL:${PROFILE.phone}`,
+        `EMAIL:${PROFILE.email}`,
+        `URL:https://t.me/${PROFILE.telegramUsername}`,
+        `X-SOCIALPROFILE;type=instagram:https://instagram.com/${PROFILE.instagramUsername}`,
+        "END:VCARD"
+      ].join("\n");
+    }
+
+    function downloadVCard() {
+      const blob = new Blob([buildVCard()], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Muhammadamin_Gulomov.vcf";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function detectLocation() {
+      const status = document.getElementById("locationStatus");
+      const badge = document.getElementById("locBadge");
+
+      if (!navigator.geolocation) {
+        badge.textContent = "Qo'llab-quvvatlanmaydi";
+        status.textContent = "Brauzeringiz joylashuvni aniqlashni qo'llab-quvvatlamaydi.";
+        return;
+      }
+
+      badge.textContent = "Aniqlanmoqda...";
+      status.textContent = "GPS/joylashuv ruxsati kutilmoqda...";
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lon = pos.coords.longitude.toFixed(6);
+          const acc = Math.round(pos.coords.accuracy);
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+
+          badge.textContent = "Topildi";
+          status.innerHTML = `
+            <div>Kenglik: <b>${lat}</b><br>Uzunlik: <b>${lon}</b><br>Aniqlik: ~${acc} m</div>
+            <a href="${mapsUrl}" target="_blank" rel="noopener">Google Xaritada ochish</a>
+          `;
+        },
+        (err) => {
+          badge.textContent = "Xatolik";
+          if (err.code === err.PERMISSION_DENIED) {
+            status.textContent = "Joylashuvga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering.";
+          } else if (err.code === err.POSITION_UNAVAILABLE) {
+            status.textContent = "Joylashuv ma'lumoti hozircha mavjud emas.";
+          } else {
+            status.textContent = "Joylashuvni aniqlash vaqti tugadi. Qayta urinib ko'ring.";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    const qrContainer = document.getElementById("qrcode");
+    function setQRMode(mode) {
+      qrContainer.innerHTML = "";
+      document.getElementById("tabVcard").classList.toggle("active", mode === "vcard");
+      document.getElementById("tabTelegram").classList.toggle("active", mode === "telegram");
+      document.getElementById("tabInstagram").classList.toggle("active", mode === "instagram");
+
+      let data = buildVCard();
+      let hint = "Telefon kamerasini yo'naltirib kontaktni saqlang";
+
+      if (mode === "telegram") {
+        data = `https://t.me/${PROFILE.telegramUsername}`;
+        hint = `t.me/${PROFILE.telegramUsername} sahifasini ochish`;
+      } else if (mode === "instagram") {
+        data = `https://instagram.com/${PROFILE.instagramUsername}`;
+        hint = `instagram.com/${PROFILE.instagramUsername} sahifasini ochish`;
+      }
+
+      document.getElementById("qrHint").textContent = hint;
+
+      new QRCode(qrContainer, {
+        text: data,
+        width: 170,
+        height: 170,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    setQRMode("vcard");
+  </script>
+</body>
+</html>
